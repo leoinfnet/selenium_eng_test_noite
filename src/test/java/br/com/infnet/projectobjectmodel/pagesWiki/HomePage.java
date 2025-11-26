@@ -1,0 +1,23 @@
+package br.com.infnet.projectobjectmodel.pagesWiki;
+
+import br.com.infnet.projectobjectmodel.core.BasePage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+public class HomePage extends BasePage {
+    private final By campoBusca = By.id("searchInput");
+    private final By botaoBuscar = By.cssSelector("button[type='submit']");
+    public HomePage(WebDriver driver) {
+        super(driver);
+
+    }
+    public HomePage abrir(){
+        driver.get("https://www.wikipedia.org");
+        return this;
+    }
+    public ResultadoBuscaPage buscarPor(String termo){
+        type(campoBusca,termo);
+        click(botaoBuscar);
+        return new ResultadoBuscaPage(driver);
+    }
+}

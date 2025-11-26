@@ -1,4 +1,4 @@
-package br.com.infnet.hello_selenium;
+package br.com.infnet.selenium;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.AfterEach;
@@ -10,7 +10,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.*;
+import static org.hamcrest.Matchers.containsString;
 
 public class SeleniumHelloWorldConfiguracoesTest {
     private WebDriver driver;
@@ -31,13 +31,13 @@ public class SeleniumHelloWorldConfiguracoesTest {
         //
 
         // 1. Modo Headless (sem interface gráfica)
-         options.addArguments("--headless=new"); // novo headless do Chrome
+         //options.addArguments("--headless=new"); // novo headless do Chrome
 
         // 2. Iniciar navegador maximizado
-        // options.addArguments("--start-maximized");
+         //options.addArguments("--start-maximized");
 
         // 3. Definir tamanho da janela manualmente
-        // options.addArguments("--window-size=1280,800");
+         options.addArguments("--window-size=1280,800");
 
         // 4. Navegador em modo incógnito
         // options.addArguments("--incognito");
@@ -74,7 +74,7 @@ public class SeleniumHelloWorldConfiguracoesTest {
         // options.addArguments("--disable-dev-shm-usage");
 
         // 14. Modo "kiosk" (tela cheia)
-        // options.addArguments("--kiosk");
+         //options.addArguments("--kiosk");
 
         // 15. Forçar idioma da UI
         // options.addArguments("--lang=pt-BR");
