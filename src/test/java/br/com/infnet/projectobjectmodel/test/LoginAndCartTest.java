@@ -25,6 +25,5 @@ public class LoginAndCartTest extends BaseTest {
         assertThat(cartCount,is(3));
         inventoryPage.produtoPorNome("Sauce Labs Bike Light").removerNoCarrinho();
         assertThat(inventoryPage.getHeader().getCartCount(),is(2));
-
     }
 }
